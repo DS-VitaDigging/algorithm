@@ -55,7 +55,7 @@ def fetch_products():
     connection = pymysql.connect(**DB_CONFIG)
     try:
         with connection.cursor() as cursor:
-            sql = "SELECT name, category, image_url, manufacturer, ingredients FROM products"
+            sql = "SELECT id, name, category, image_url, manufacturer, ingredients FROM products"
             cursor.execute(sql)
             rows = cursor.fetchall()
             print("Fetched Products:", rows)  # 데이터 확인
@@ -94,6 +94,7 @@ def recommend_api():
 
         recommended = recommend_products(user_needs)
         simplified = [{
+            "id" : p.get("id", ""),
             "name": p.get("name", ""),
             "category": p.get("category", ""),
             "image_url": p.get("image_url", ""),
